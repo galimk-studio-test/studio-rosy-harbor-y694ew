@@ -3,10 +3,32 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
+        <meta name="theme-color" content="#0091EB" />
+        <title>Studio One</title>
     </head>
     <body>
-        <div id="app"></div>
+        <div id="app" aria-label="Studio One widget">
+            <header class="widget-header">
+                <h1 id="heading">Studio One</h1>
+            </header>
+            <main class="widget-body" aria-live="polite">
+                <section class="state-panel" data-state="loading" aria-label="Loading">
+                    <span class="skeleton" aria-hidden="true"></span>
+                </section>
+                <section class="state-panel" data-state="empty" aria-label="Empty">
+                    <p>Nothing to show yet.</p>
+                </section>
+                <section class="state-panel" data-state="error" role="alert">
+                    <p>This widget could not be displayed.</p>
+                </section>
+                <section class="state-panel" data-state="stale" aria-label="Stale data">
+                    <p>Content may be out of date.</p>
+                </section>
+                <section class="state-panel" data-state="data" aria-label="Studio One heading">
+                    <span class="accent-rule" aria-hidden="true"></span>
+                </section>
+            </main>
+        </div>
         <script type="module" src="/src/main.js"></script>
     </body>
 </html>
